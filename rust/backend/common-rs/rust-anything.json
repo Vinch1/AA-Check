@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/leo/Code/Local/AA-Check/backend",
+  "unit": "src/main/kotlin/com/aacheck/common/",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "common-rs",
+  "exports": [
+    {
+      "name": "notFound",
+      "file": "src/main/kotlin/com/aacheck/common/ApiException.kt",
+      "line": 10,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "Object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "Object",
+      "prototype": "com.aacheck.common.ApiExceptionKt.notFound(String message)"
+    },
+    {
+      "name": "badRequest",
+      "file": "src/main/kotlin/com/aacheck/common/ApiException.kt",
+      "line": 11,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "Object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "Object",
+      "prototype": "com.aacheck.common.ApiExceptionKt.badRequest(String message)"
+    },
+    {
+      "name": "forbidden",
+      "file": "src/main/kotlin/com/aacheck/common/ApiException.kt",
+      "line": 12,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "Object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "Object",
+      "prototype": "com.aacheck.common.ApiExceptionKt.forbidden(String message)"
+    },
+    {
+      "name": "unauthorized",
+      "file": "src/main/kotlin/com/aacheck/common/ApiException.kt",
+      "line": 13,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "Object",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "Object",
+      "prototype": "com.aacheck.common.ApiExceptionKt.unauthorized(String message)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

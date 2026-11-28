@@ -1,0 +1,95 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/leo/Code/Local/AA-Check/rust/backend/harness",
+  "unit": "src/main/kotlin/com/aacheck/harness/",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "image-rs",
+  "exports": [
+    {
+      "name": "uploadImage",
+      "file": "src/main/kotlin/com/aacheck/harness/ImageFacade.kt",
+      "line": 38,
+      "params": [
+        {
+          "name": "sizeBytes",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "contentType",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.aacheck.harness.ImageFacadeKt.uploadImage(Long sizeBytes, String? contentType)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "notFound",
+      "file": "src/main/kotlin/com/aacheck/harness/ApiException.kt",
+      "line": 10,
+      "reason": "already ported in common-rs"
+    },
+    {
+      "name": "badRequest",
+      "file": "src/main/kotlin/com/aacheck/harness/ApiException.kt",
+      "line": 11,
+      "reason": "already ported in common-rs"
+    },
+    {
+      "name": "forbidden",
+      "file": "src/main/kotlin/com/aacheck/harness/ApiException.kt",
+      "line": 12,
+      "reason": "already ported in common-rs"
+    },
+    {
+      "name": "unauthorized",
+      "file": "src/main/kotlin/com/aacheck/harness/ApiException.kt",
+      "line": 13,
+      "reason": "already ported in common-rs"
+    },
+    {
+      "name": "toDto",
+      "file": "src/main/kotlin/com/aacheck/harness/AuthController.kt",
+      "line": 59,
+      "reason": "extension functions need a receiver"
+    },
+    {
+      "name": "registerAuth",
+      "file": "src/main/kotlin/com/aacheck/harness/AuthFacade.kt",
+      "line": 72,
+      "reason": "already ported in auth-rs"
+    },
+    {
+      "name": "loginAuth",
+      "file": "src/main/kotlin/com/aacheck/harness/AuthFacade.kt",
+      "line": 90,
+      "reason": "already ported in auth-rs"
+    },
+    {
+      "name": "generateTokenUserId",
+      "file": "src/main/kotlin/com/aacheck/harness/AuthFacade.kt",
+      "line": 115,
+      "reason": "already ported in auth-rs"
+    },
+    {
+      "name": "parseTokenUserId",
+      "file": "src/main/kotlin/com/aacheck/harness/SecurityFacade.kt",
+      "line": 9,
+      "reason": "already ported in security-rs"
+    }
+  ]
+}

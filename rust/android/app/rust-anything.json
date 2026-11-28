@@ -1,0 +1,72 @@
+{
+  "schema": "rust-anything/front-door@1",
+  "name": "app",
+  "commands": [],
+  "units": [],
+  "kind": "ffi",
+  "language": "kotlin",
+  "crate_name": "app",
+  "root": "/Users/leo/Code/Local/AA-Check/android",
+  "unit": "rust/harness/src/main/kotlin/com/aacheck/appclient/",
+  "exports": [],
+  "classes": [],
+  "js_only": [],
+  "api": [
+    {
+      "unit": "app/src/main/kotlin/com/aacheck/app/",
+      "module": "app",
+      "exports": [
+        "AppRoot"
+      ]
+    },
+    {
+      "unit": "app/src/main/kotlin/com/aacheck/app/data/",
+      "module": "data",
+      "exports": [
+        "toUserMessage"
+      ]
+    },
+    {
+      "unit": "app/src/main/kotlin/com/aacheck/app/ui/",
+      "module": "ui",
+      "exports": [
+        "ApprovalDialog",
+        "AuthScreen",
+        "Avatar",
+        "EmptyHint",
+        "ExpenseDetailDialog",
+        "ExpenseFormSheet",
+        "parseYuan",
+        "formatCents",
+        "HomeScreen",
+        "SettlementTab",
+        "TimelineTab",
+        "TravelScreen"
+      ]
+    },
+    {
+      "unit": "app/src/main/kotlin/com/aacheck/app/ui/theme/",
+      "module": "theme",
+      "exports": [
+        "AaCheckTheme",
+        "rememberThemeController",
+        "AaCheckAppTheme"
+      ]
+    },
+    {
+      "unit": "app/src/main/kotlin/com/aacheck/app/util/",
+      "module": "util",
+      "exports": [
+        "compressImage",
+        "makeQr",
+        "centsToYuan",
+        "netCentsText",
+        "parseIso",
+        "formatDay",
+        "formatTime",
+        "dayKey",
+        "tint"
+      ]
+    }
+  ]
+}

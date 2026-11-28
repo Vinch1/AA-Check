@@ -1,0 +1,33 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/leo/Code/Local/AA-Check/rust/backend/harness",
+  "unit": "src/main/kotlin/com/aacheck/domain/",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "domain-rs",
+  "exports": [
+    {
+      "name": "runDomain",
+      "file": "src/main/kotlin/com/aacheck/domain/DomainFacade.kt",
+      "line": 489,
+      "params": [
+        {
+          "name": "scenario",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.aacheck.domain.DomainFacadeKt.runDomain(String scenario)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

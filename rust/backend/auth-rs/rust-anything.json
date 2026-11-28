@@ -1,0 +1,217 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/leo/Code/Local/AA-Check/rust/backend/harness",
+  "unit": "src/main/kotlin/com/aacheck/harness/",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "auth-rs",
+  "exports": [
+    {
+      "name": "registerAuth",
+      "file": "src/main/kotlin/com/aacheck/harness/AuthFacade.kt",
+      "line": 72,
+      "params": [
+        {
+          "name": "phone",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "password",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "nickname",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "existingPhones",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "List<String>"
+        },
+        {
+          "name": "secret",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "expireDays",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.aacheck.harness.AuthFacadeKt.registerAuth(String? phone, String? password, String? nickname, List<String> existingPhones, String secret, Long expireDays)"
+    },
+    {
+      "name": "loginAuth",
+      "file": "src/main/kotlin/com/aacheck/harness/AuthFacade.kt",
+      "line": 90,
+      "params": [
+        {
+          "name": "phone",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "password",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "storedPhone",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "storedPassword",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "storedUserId",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "storedNickname",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "storedAvatarUrl",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "secret",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "expireDays",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.aacheck.harness.AuthFacadeKt.loginAuth(String? phone, String? password, String storedPhone, String storedPassword, Long storedUserId, String storedNickname, String? storedAvatarUrl, String secret, Long expireDays)"
+    },
+    {
+      "name": "generateTokenUserId",
+      "file": "src/main/kotlin/com/aacheck/harness/AuthFacade.kt",
+      "line": 115,
+      "params": [
+        {
+          "name": "userId",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        },
+        {
+          "name": "secret",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "expireDays",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "Long",
+      "prototype": "com.aacheck.harness.AuthFacadeKt.generateTokenUserId(Long userId, String secret, Long expireDays)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "toDto",
+      "file": "src/main/kotlin/com/aacheck/harness/AuthController.kt",
+      "line": 59,
+      "reason": "extension functions need a receiver"
+    },
+    {
+      "name": "parseTokenUserId",
+      "file": "src/main/kotlin/com/aacheck/harness/SecurityFacade.kt",
+      "line": 9,
+      "reason": "already ported in security-rs"
+    },
+    {
+      "name": "notFound",
+      "file": "src/main/kotlin/com/aacheck/harness/ApiException.kt",
+      "line": 10,
+      "reason": "already ported in common-rs"
+    },
+    {
+      "name": "badRequest",
+      "file": "src/main/kotlin/com/aacheck/harness/ApiException.kt",
+      "line": 11,
+      "reason": "already ported in common-rs"
+    },
+    {
+      "name": "forbidden",
+      "file": "src/main/kotlin/com/aacheck/harness/ApiException.kt",
+      "line": 12,
+      "reason": "already ported in common-rs"
+    },
+    {
+      "name": "unauthorized",
+      "file": "src/main/kotlin/com/aacheck/harness/ApiException.kt",
+      "line": 13,
+      "reason": "already ported in common-rs"
+    }
+  ]
+}

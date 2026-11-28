@@ -1,0 +1,20 @@
+services:
+  db:
+    image: docker.m.daocloud.io/library/postgres:16-alpine
+    container_name: aacheck-rusttest-db
+    environment:
+      POSTGRES_DB: aacheck_rusttest
+      POSTGRES_USER: aacheck_rusttest
+      POSTGRES_PASSWORD: aacheck123
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aacheck_rusttest -d aacheck_rusttest"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - aacheck_rusttest_data:/var/lib/postgresql/data
+
+volumes:
+  aacheck_rusttest_data:

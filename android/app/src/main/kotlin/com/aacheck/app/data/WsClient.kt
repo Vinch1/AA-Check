@@ -53,11 +53,12 @@ class WsClient(private val tokenStore: TokenStore) {
     }
 
     private fun openSocket(token: String, generation: Long) {
-        val url = ServerConfig.wsUrl.toHttpUrlOrNull()
+        val url = ServerConfig.baseUrl.toHttpUrlOrNull()
             ?.newBuilder()
+            ?.addPathSegment("ws")
             ?.addQueryParameter("token", token)
             ?.build()
-            ?: throw IllegalArgumentException("Invalid WebSocket URL: ${ServerConfig.wsUrl}")
+            ?: throw IllegalArgumentException("Invalid WebSocket URL: ${ServerConfig.baseUrl}")
         val request = Request.Builder().url(url).build()
         val newSocket = client.newWebSocket(request, object : WebSocketListener() {
             override fun onOpen(webSocket: WebSocket, response: Response) {

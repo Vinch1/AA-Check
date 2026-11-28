@@ -1,0 +1,46 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/leo/Code/Local/AA-Check/rust/android/harness",
+  "unit": "src/main/kotlin/com/aacheck/appclient/",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "client-rs",
+  "exports": [
+    {
+      "name": "runClient",
+      "file": "src/main/kotlin/com/aacheck/appclient/ClientFacade.kt",
+      "line": 107,
+      "params": [
+        {
+          "name": "scenario",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "com.aacheck.client.ClientFacadeKt.runClient(String scenario)"
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "sampleUser",
+      "file": "src/main/kotlin/com/aacheck/appclient/TestDoubles.kt",
+      "line": 54,
+      "reason": "uses the class `UserDto`"
+    },
+    {
+      "name": "sampleTravel",
+      "file": "src/main/kotlin/com/aacheck/appclient/TestDoubles.kt",
+      "line": 57,
+      "reason": "uses the class `TravelDto`"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "/Users/leo/Code/Local/AA-Check/rust/backend/harness",
+  "unit": "src/main/kotlin/com/aacheck/harness/",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "security-rs",
+  "exports": [
+    {
+      "name": "parseTokenUserId",
+      "file": "src/main/kotlin/com/aacheck/harness/SecurityFacade.kt",
+      "line": 9,
+      "params": [
+        {
+          "name": "token",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "secret",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "expireDays",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "int | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "Long",
+      "prototype": "com.aacheck.harness.SecurityFacadeKt.parseTokenUserId(String token, String secret, Long expireDays)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

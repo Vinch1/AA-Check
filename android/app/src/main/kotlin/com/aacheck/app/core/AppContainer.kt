@@ -18,14 +18,10 @@ import java.util.concurrent.TimeUnit
  * - 真机：改成 Mac 的局域网 IP，且手机与 Mac 同一 Wi-Fi
  */
 object ServerConfig {
-     var baseUrl: String = "http://10.0.2.2:8080/"
-    val wsUrl: String get() = baseUrl.replace("http", "ws").trimEnd('/') + "/ws"
+    var baseUrl: String = "http://10.0.2.2:8080/"
+    val wsUrl: String get() = RustBridge.wsUrl()
 
-    fun absoluteUrl(pathOrUrl: String?): String? {
-        if (pathOrUrl.isNullOrBlank()) return null
-        return if (pathOrUrl.startsWith("http")) pathOrUrl
-        else baseUrl.trimEnd('/') + "/" + pathOrUrl.trimStart('/')
-    }
+    fun absoluteUrl(pathOrUrl: String?): String? = RustBridge.absoluteUrl(pathOrUrl)
 }
 
 class AppContainer(context: Context) {
