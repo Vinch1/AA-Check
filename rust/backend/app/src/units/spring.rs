@@ -87,10 +87,9 @@ fn static_error(raw_path: &str) -> Response {
 }
 
 async fn serve_image(relative: &str) -> Response {
-    let root =
-        PathBuf::from(std::env::var("UPLOAD_DIR").unwrap_or_else(|_| {
-            "/Users/leo/Code/Local/AA-Check/rust/backend/test-uploads".to_owned()
-        }));
+    let root = PathBuf::from(
+        std::env::var("UPLOAD_DIR").unwrap_or_else(|_| "./uploads".to_owned()),
+    );
     let Ok(root) = tokio::fs::canonicalize(root).await else {
         return StatusCode::NOT_FOUND.into_response();
     };
@@ -118,7 +117,8 @@ async fn serve_image(relative: &str) -> Response {
 }
 
 fn permit_all(path: &str) -> bool {
-    path == "/api/auth"
+    path == "/healthz"
+        || path == "/api/auth"
         || path.starts_with("/api/auth/")
         || path == "/ws"
         || path.starts_with("/images/")
@@ -181,6 +181,9 @@ pub async fn handle(req: Request) -> Response {
     }
     if !permit_all(&raw_path) && !authorized(&parts) {
         return unauthorized();
+    }
+    if raw_path == "/healthz" {
+        return (StatusCode::OK, "ok").into_response();
     }
     if raw_path == "/ws" {
         return ws::handle(request(parts, bytes)).await;

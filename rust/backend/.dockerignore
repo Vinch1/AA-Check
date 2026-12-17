@@ -1,0 +1,6 @@
+app/target/
+*/target/
+test-uploads/
+*.jsonl
+*.log
+.DS_Store

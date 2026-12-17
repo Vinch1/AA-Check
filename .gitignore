@@ -52,6 +52,7 @@ keystore.properties
 # Backend (Spring Boot / Kotlin)
 # =====================
 uploads/
+test-uploads/
 *.log
 application-local.yml
 application-local.properties

@@ -12,13 +12,13 @@ path = "src/main.rs"
 [dependencies]
 axum = { version = "0.8", features = ["multipart", "ws"] }
 tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
-auth-rs = { path = "/Users/leo/Code/Local/AA-Check/rust/backend/auth-rs" }
+auth-rs = { path = "../auth-rs" }
 serde_json = "1"
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres"] }
-image-rs = { path = "/Users/leo/Code/Local/AA-Check/rust/backend/image-rs" }
-security-rs = { path = "/Users/leo/Code/Local/AA-Check/rust/backend/security-rs" }
-domain-rs = { path = "/Users/leo/Code/Local/AA-Check/rust/backend/domain-rs" }
-ws-rs = { path = "/Users/leo/Code/Local/AA-Check/rust/backend/ws-rs" }
+image-rs = { path = "../image-rs" }
+security-rs = { path = "../security-rs" }
+domain-rs = { path = "../domain-rs" }
+ws-rs = { path = "../ws-rs" }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 rand = "0.9"
 

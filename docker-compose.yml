@@ -1,0 +1,81 @@
+name: aa-check
+
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-docker.m.daocloud.io/library/postgres:16-alpine}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aacheck}
+      POSTGRES_USER: ${POSTGRES_USER:-aacheck}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aacheck123}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # 仅在数据卷为空（首次启动）时由官方镜像自动执行
+      - ./rust/backend/seed.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro
+      - ./docker/postgres/02-sequences.sql:/docker-entrypoint-initdb.d/02-sequences.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./rust/backend
+      dockerfile: Dockerfile
+    image: aa-check/backend-rust:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      DATABASE_URL: postgres://${POSTGRES_USER:-aacheck}:${POSTGRES_PASSWORD:-aacheck123}@db:5432/${POSTGRES_DB:-aacheck}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-0123456789abcdef0123456789abcdef}
+      UPLOAD_DIR: /data/uploads
+      IMAGE_URL_PREFIX: /images
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - ./backend/uploads:/data/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/healthz > /dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  # 参考实现，默认不启动：docker compose --profile kotlin up -d
+  backend-kotlin:
+    profiles: ["kotlin"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: aa-check/backend-kotlin:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-aacheck}
+      DATASOURCE_USERNAME: ${POSTGRES_USER:-aacheck}
+      DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-aacheck123}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-0123456789abcdef0123456789abcdef}
+      UPLOAD_DIR: /data/uploads
+      IMAGE_URL_PREFIX: /images
+    ports:
+      - "${KOTLIN_PORT:-8081}:8080"
+    volumes:
+      - ./backend/uploads:/data/uploads
+    healthcheck:
+      # /actuator/health 被 Spring Security 拦截会返回 401，连通即视为存活
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://127.0.0.1:8080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  pgdata:

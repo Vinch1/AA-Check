@@ -13,6 +13,17 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "0.1.0"
+
+        // 后端地址可用 -PbaseUrl=... 或 AA_CHECK_BASE_URL 覆盖，默认仍是模拟器地址。
+        // Retrofit 要求 baseUrl 以 / 结尾，这里统一保证恰好一个尾斜杠。
+        val configuredBaseUrl = (project.findProperty("baseUrl") as? String)
+            ?: System.getenv("AA_CHECK_BASE_URL")
+            ?: "http://10.0.2.2:8080/"
+        buildConfigField(
+            "String",
+            "BASE_URL",
+            "\"${configuredBaseUrl.trimEnd('/')}/\"",
+        )
     }
 
     buildTypes {
@@ -33,6 +44,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     composeOptions {
